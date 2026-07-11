@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agent-bot
+    runtime: python
+    plan: free                       # free spins down when idle; use "starter" for always-on
+    region: oregon                   # or: frankfurt, singapore, ohio, virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      # Secrets — set the actual values in the Render dashboard, not here:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
